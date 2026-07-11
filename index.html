@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>奥特曼 · 光之竞技场</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== 首页 ===================== -->
+  <section id="screen-home" class="screen">
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="home-title pop-in">
+      <div class="home-sub">光之国 · 友谊训练赛</div>
+      <h1>奥特曼 · 光之竞技场</h1>
+      <div class="home-en">ULTRA ARENA OF LIGHT</div>
+    </div>
+    <div class="mode-row">
+      <button class="mode-btn" id="btn-mode-single"><span class="mode-icon">🤖</span><span class="mode-name">单人对战</span><span class="mode-desc">挑战光之国 AI 教练</span></button>
+      <button class="mode-btn" id="btn-mode-duo"><span class="mode-icon">🎮</span><span class="mode-name">双人对战</span><span class="mode-desc">和好朋友同一键盘切磋</span></button>
+      <button class="mode-btn" id="btn-mode-practice"><span class="mode-icon">🎯</span><span class="mode-name">自由练习</span><span class="mode-desc">打训练木桩，随便练招</span></button>
+    </div>
+    <div class="badge-row">
+      <span class="badge b-green">🌱 绿色游戏</span>
+      <span class="badge b-blue">🚫 无内购 无广告</span>
+      <span class="badge b-orange">🔒 不收集个人信息</span>
+    </div>
+    <div class="home-note">能量用完的选手会变成光回去休息，下一局又会元气满满！</div>
+    <div id="home-stars" class="home-stars">⭐ 光之星 × 0</div>
+    <button id="btn-parent" class="parent-btn" title="长按 3 秒打开">⚙️ 家长设置<span class="parent-hint">长按 3 秒</span></button>
+  </section>
+
+  <!-- ===================== 选人页 ===================== -->
+  <section id="screen-select" class="screen hidden">
+    <h2 id="select-title">选择你的奥特战士！</h2>
+    <div id="char-grid" class="char-grid"></div>
+    <div id="voice-bubble" class="voice-bubble hidden"></div>
+    <div class="stage-line">
+      <span class="stage-label">比赛场地：</span>
+      <div id="stage-row" class="stage-row"></div>
+    </div>
+    <div class="select-actions">
+      <button id="btn-select-back" class="ghost-btn">← 返回</button>
+      <button id="btn-start" class="big-btn" disabled>开 始！</button>
+    </div>
+  </section>
+
+  <!-- ===================== 对战页 ===================== -->
+  <section id="screen-battle" class="screen hidden">
+    <div id="stage-bg"></div>
+    <div id="ground"></div>
+    <div id="arena"></div>
+
+    <div class="hud-top">
+      <div class="hud-card" id="hud-p1">
+        <div class="hud-ava" id="ava1"></div>
+        <div>
+          <div class="hud-name"><span id="name1"></span> <b class="tag-p1">P1</b></div>
+          <div class="stars"><div class="stars-bg">★★★★★</div><div class="stars-fill" id="stars1">★★★★★</div></div>
+        </div>
+      </div>
+      <div id="timer">60</div>
+      <div class="hud-card hud-right" id="hud-p2">
+        <div class="hud-ava" id="ava2"></div>
+        <div style="text-align:right">
+          <div class="hud-name"><b class="tag-p2" id="tag2">P2</b> <span id="name2"></span></div>
+          <div class="stars"><div class="stars-bg">★★★★★</div><div class="stars-fill" id="stars2">★★★★★</div></div>
+        </div>
+      </div>
+    </div>
+    <button id="btn-pause" title="暂停">⏸</button>
+
+    <div class="hud-bottom">
+      <div class="energy-wrap">
+        <div class="energy-hint" id="hint1">光能条 · 满格按 G 放光线</div>
+        <div class="energy-bar"><div class="energy-fill" id="energy1"></div></div>
+      </div>
+      <div class="energy-wrap right">
+        <div class="energy-hint" id="hint2">光能条</div>
+        <div class="energy-bar"><div class="energy-fill flip" id="energy2"></div></div>
+      </div>
+    </div>
+
+    <div id="guide-p1" class="guide-box">
+      <div class="guide-title">玩家 1</div>
+      <div>移动 A / D · 跳跃 W</div>
+      <div>普攻 F（连按三段）</div>
+      <div class="guide-sp">光线 G（能量满格）</div>
+    </div>
+    <div id="guide-p2" class="guide-box right">
+      <div class="guide-title" id="guide2-title">玩家 2</div>
+      <div id="guide2-l1">移动 ← / → · 跳跃 ↑</div>
+      <div id="guide2-l2">普攻 K（连按三段）</div>
+      <div class="guide-sp" id="guide2-l3">光线 L（能量满格）</div>
+    </div>
+
+    <div id="touch-controls" class="hidden">
+      <div class="tc-left">
+        <button class="tc-btn" id="tc-left">◀</button>
+        <button class="tc-btn" id="tc-jump">⤒</button>
+        <button class="tc-btn" id="tc-right">▶</button>
+      </div>
+      <div class="tc-right">
+        <button class="tc-btn tc-punch" id="tc-punch">👊</button>
+        <button class="tc-btn tc-beam" id="tc-beam">✨</button>
+      </div>
+    </div>
+
+    <div id="tutorial-box" class="hidden">
+      <div id="tutorial-text"></div>
+      <button id="btn-skip-tutorial">跳过教学 →</button>
+    </div>
+    <div id="countdown">3</div>
+  </section>
+
+  <!-- ===================== 结算页 ===================== -->
+  <section id="screen-result" class="screen hidden">
+    <div class="result-card pop-in">
+      <div id="result-emoji">🏆</div>
+      <div id="result-title">训练完成！</div>
+      <div id="result-sub"></div>
+      <div id="result-reward" class="result-line reward"></div>
+      <div id="result-rest" class="result-line rest hidden"></div>
+      <div class="result-actions">
+        <button id="btn-rematch" class="big-btn red">再来一局</button>
+        <button id="btn-rechar" class="big-btn blue">换角色</button>
+        <button id="btn-home" class="big-btn white">回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 暂停 ===================== -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-emoji">⏸️</div>
+      <div class="overlay-title">休息一下</div>
+      <div class="overlay-actions">
+        <button id="btn-resume" class="big-btn green">继续玩</button>
+        <button id="btn-quit" class="big-btn white">回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 休息提醒 ===================== -->
+  <div id="overlay-break" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-emoji">🤸</div>
+      <div class="overlay-title">休息时间到啦！</div>
+      <div class="overlay-text">已经玩了 30 分钟，站起来活动一下，看看远处吧。</div>
+      <div id="break-timer" class="break-timer">5:00</div>
+      <button id="btn-break-skip" class="ghost-btn dark">家长长按 3 秒跳过</button>
+    </div>
+  </div>
+
+  <!-- ===================== 家长设置 ===================== -->
+  <div id="overlay-parent" class="overlay hidden">
+    <div class="overlay-card wide">
+      <div id="parent-gate">
+        <div class="overlay-title">家长验证</div>
+        <div class="overlay-text">请计算：<b id="gate-question">7 × 8 = ?</b></div>
+        <input id="gate-answer" type="number" inputmode="numeric">
+        <div class="overlay-actions">
+          <button id="btn-gate-ok" class="big-btn green">确认</button>
+          <button id="btn-parent-close1" class="big-btn white">关闭</button>
+        </div>
+      </div>
+      <div id="parent-panel" class="hidden">
+        <div class="overlay-title">家长设置</div>
+        <label class="setting-row"><span>🔊 音效</span><input type="checkbox" id="set-sfx" checked></label>
+        <label class="setting-row"><span>🎵 背景音乐</span><input type="checkbox" id="set-bgm" checked></label>
+        <label class="setting-row"><span>⏰ 休息提醒</span>
+          <select id="set-rest">
+            <option value="15">每 15 分钟</option>
+            <option value="30" selected>每 30 分钟</option>
+            <option value="0">关闭</option>
+          </select>
+        </label>
+        <button id="btn-reset-progress" class="ghost-btn dark">🗑 重置本地进度</button>
+        <div class="privacy-text">本游戏完全在本地运行：无广告、无内购、无聊天，不收集姓名、位置等任何个人信息。进度只保存在本设备浏览器中，清除浏览器数据即可重置。奥特曼相关名称与形象归其权利方所有，本项目仅供家庭学习娱乐使用。</div>
+        <div class="overlay-actions">
+          <button id="btn-parent-close2" class="big-btn white">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
